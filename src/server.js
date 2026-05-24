@@ -326,5 +326,5 @@ app.get("/api/check-iban/:iban?", async (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`Scammercheck API listening on http://localhost:${port}`);
+  console.log(`Dutch Scammers database lookup API listening on http://localhost:${port}`);
 });
