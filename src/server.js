@@ -38,7 +38,7 @@ function checkRapidApiRequest(headers, proxySecret, expectedHost) {
 }
 
 app.use("/api", (req, res, next) => {
-  const validationError = checkRapidApiRequest(request.headers, env.RAPIDAPI_PROXY_SECRET, env.RAPIDAPI_HOST);
+  const validationError = checkRapidApiRequest(req.headers, env.RAPIDAPI_PROXY_SECRET, env.RAPIDAPI_HOST);
 
   if (validationError && !validationError.ok) {
     return json({ error: validationError.message }, 401);
@@ -280,7 +280,11 @@ app.get("/api/check-website/:website?", async (req, res) => {
     });
   }
 });
-
+app.get("/", async (req, res) => {
+  return res.status(200).json({
+    message: "Welcome to the Dutch Scammers database lookup API. Use /api/check-phone, /api/check-email, /api/check-website, or /api/check-iban endpoints to check for reported scammers."
+  });
+});
 app.get("/api/check-iban/:iban?", async (req, res) => {
   const iban = normalizeIban(req.params.iban || req.query.iban);
 
